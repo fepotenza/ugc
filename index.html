@@ -366,7 +366,7 @@ function iniciar(){
     const aviso = link ? F.dicaLink : dica;
     const nome = t(v.titulo);
     const meio = falta ? lac("video", aviso)
-      : `<video src="${esc(v.video)}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} muted loop playsinline preload="metadata" ${toca && !calmo ? "autoplay data-toca" : ""} data-ico="video" data-dica="${esc(aviso)}"></video><span class="toca">${ICO.play}</span>`;
+      : `<video src="${esc(v.video)}#t=${Number(v.inicio) || 0.1}" ${v.capa ? `poster="${esc(v.capa)}"` : ""} muted loop playsinline preload="metadata" ${toca && !calmo ? "autoplay data-toca" : ""} data-ico="video" data-dica="${esc(aviso)}"></video><span class="toca">${ICO.play}</span>`;
     return `<button type="button" class="video ${falta ? "vazio" : ""}" data-v="${n}" ${falta ? "disabled" : ""} aria-label="${esc(F.assistir + ": " + (nome || "vídeo"))}">
       <span class="midia">${meio}${t(v.res) ? `<span class="res">${esc(t(v.res))}</span>` : ""}</span>
       <span class="legenda">${numero ? `<span class="numero" aria-hidden="true">0${numero}</span>` : ""}<b><span>${nome ? esc(nome) : lacTxt(F.dicaTitulo)}</span></b><small>${t(v.nicho) ? `<span class="etiqueta">${esc(t(v.nicho))}</span>` : ""}${esc(t(v.formato))}</small></span></button>`;
@@ -552,7 +552,7 @@ function iniciar(){
       const v = $("video", b);
       if (!v || v.hasAttribute("data-toca")) return;
       v.muted = true;
-      if (toca) v.play().catch(() => {}); else { v.pause(); v.currentTime = .1; }
+      if (toca) v.play().catch(() => {}); else { v.pause(); v.currentTime = parseFloat(v.src.split("#t=")[1]) || .1; }
     };
     document.addEventListener("mouseover", e => mexe(e, true));
     document.addEventListener("mouseout", e => mexe(e, false));
@@ -709,7 +709,7 @@ const DADOS = {
   ],
 
   // DESTAQUES: os 3 melhores vídeos (o primeiro é o mais forte, aparece maior e toca sozinho)
-  // video: caminho do .mp4 | capa: imagem de capa, opcional
+  // video: caminho do .mp4 | capa: imagem de capa, opcional | inicio: segundo que aparece na capinha, opcional
   destaquesTitulo: { pt: "Meus melhores *vídeos*", en: "My best *videos*" },
   destaques: [
     { titulo: { pt: "Ritual Mushin Coffee", en: "Mushin Coffee ritual" }, nicho: { pt: "lifestyle e wellness", en: "lifestyle and wellness" }, formato: { pt: "ritual visual", en: "visual ritual" }, video: "midia/destaques/1.mp4", capa: "" },
@@ -724,9 +724,9 @@ const DADOS = {
   nichosTitulo: { pt: "Ache o vídeo do seu *nicho*", en: "Find the video for your *niche*" },
   nichos: [
     { nome: { pt: "Alimentação prática e fitness", en: "Easy meals and fitness" }, apelidos: ["comida"], videos: [
-      { titulo: { pt: "", en: "" }, formato: { pt: "", en: "" }, video: "midia/nichos/alimentacao-fitness/1.mp4", capa: "" },
-      { titulo: { pt: "", en: "" }, formato: { pt: "", en: "" }, video: "midia/nichos/alimentacao-fitness/2.mp4", capa: "" },
-      { titulo: { pt: "", en: "" }, formato: { pt: "", en: "" }, video: "midia/nichos/alimentacao-fitness/3.mp4", capa: "" }
+      { titulo: { pt: "DUX protein bar", en: "DUX protein bar" }, formato: { pt: "barrinha proteica", en: "protein bar" }, video: "midia/nichos/alimentacao-fitness/1.mp4", capa: "" },
+      { titulo: { pt: "Guday gummy", en: "Guday gummy" }, formato: { pt: "creatina em goma", en: "creatine gummies" }, video: "midia/nichos/alimentacao-fitness/3.mp4", capa: "" },
+      { titulo: { pt: "Pipoca doce de leite Maïs Pura", en: "Maïs Pura dulce de leche popcorn" }, formato: { pt: "POV", en: "POV" }, video: "midia/nichos/alimentacao-fitness/2.mp4", capa: "", inicio: 3.8 }
     ]},
     { nome: { pt: "Lifestyle e wellness", en: "Lifestyle and wellness" }, apelidos: [], videos: [
       { titulo: { pt: "", en: "" }, formato: { pt: "", en: "" }, video: "midia/nichos/lifestyle-wellness/1.mp4", capa: "" },
