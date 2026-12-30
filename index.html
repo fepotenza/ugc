@@ -24,8 +24,7 @@
 :root{
   --creme:#FAF6EE; --areia:#E8DCC8; --taupe:#B8AA98;
   --marrom:#4A3020; --medio:#7A543A; --salvia:#9AA88C;
-  --salvia-clara:#DFE5D8; /* fundo atrás da foto e do contato */
-  --salvia-letra:#66755A; /* a mesma sálvia, mais escura, só pra letra ficar legível no creme */
+  --salvia-clara:#DFE5D8; /* bloco atrás da foto da capa */
   --titulo:"Gloock",Georgia,serif;
   --texto:"Outfit",system-ui,sans-serif;
   --cursiva:"Mrs Saint Delafield","Segoe Script",cursive;
@@ -86,13 +85,12 @@ h3,h4{font:400 20px/1.3 var(--titulo)}
 .capa .areia{position:absolute;right:0;top:0;bottom:0;width:max(27vw,calc(50vw - 330px));background:var(--salvia-clara)}
 .nome-area{container-type:inline-size}
 .nome{transform:rotate(-5deg);transform-origin:0 100%;width:max-content;max-width:100%}
-h1{font:400 150px/.66 var(--cursiva);font-size:min(180px,32.5cqw);-webkit-text-stroke:1px currentColor;padding:.42em 0 .12em .1em}
+h1{font:400 150px/.66 var(--cursiva);font-size:min(180px,32.5cqw);-webkit-text-stroke:1px currentColor;padding:.42em 0 .35em .1em}
 h1 span{display:block}
 h1 span+span{margin-left:.62em}
-.nome svg{width:94%;height:auto;margin:2px 0 0 3%;overflow:visible}
-.capa .nicho-linha{font:400 clamp(28px,3.1vw,36px)/1.15 var(--titulo);color:var(--salvia-letra);margin-top:8px;text-wrap:balance}
-.capa .frase{max-width:45ch;margin:10px 0 14px;font-size:16px}
-.capa .etiquetas{margin-bottom:24px}
+.nome svg{width:94%;height:auto;margin:0 0 0 3%;overflow:visible}
+.capa .nicho-linha{font:400 25px/1.3 var(--titulo);margin-top:14px;text-wrap:balance}
+.capa .frase{max-width:45ch;margin:10px 0 24px;font-size:16px}
 .capa .pe{margin-top:20px;font-size:14px;color:var(--medio)}
 .capa .pe a{text-underline-offset:4px;text-decoration-thickness:1px}
 .capa .foto{position:relative;width:100%;max-width:430px;aspect-ratio:4/5;justify-self:center;border-radius:var(--raio);overflow:hidden;background:var(--creme)}
@@ -100,30 +98,30 @@ h1 span+span{margin-left:.62em}
 
 /* SOBRE */
 .bloco{padding:92px 0}
-.sobre .dupla{display:grid;grid-template-columns:.62fr 1.38fr;gap:64px;align-items:center}
-.sobre .foto{aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden}
-.sobre h2{margin-bottom:24px}
+.sobre .trilha{display:grid;grid-template-columns:290px minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"foto titulo titulo" "foto texto faz";grid-template-rows:auto 1fr;gap:26px 48px}
+.sobre h2{grid-area:titulo}
+.sobre .texto{grid-area:texto}
+.sobre .faz{grid-area:faz}
+.sobre .foto{grid-area:foto;align-self:start;aspect-ratio:4/5;border-radius:var(--raio);overflow:hidden}
 .bloco.sobre{padding:76px 0}
 .sobre p{max-width:60ch}
-.sobre p+p{margin-top:16px}
+.sobre .texto p+p{margin-top:16px}
 
 .sobre .etiquetas{margin-top:24px}
-.faz{margin-top:52px}
-.faz .subtitulo{font:400 28px/1.25 var(--titulo)}
-.colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none}
-.faz .colunas{margin-top:26px}
-.colunas>li{border-top:2px solid var(--salvia);padding-top:20px}
-.faz .colunas>li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
-.faz .colunas svg{width:44px;color:var(--salvia)}
-.faz .colunas p{margin-top:4px;font-size:15px;line-height:1.5}
+.faz .subtitulo{font:400 24px/1.25 var(--titulo)}
+.faz ul{list-style:none;margin-top:16px}
+.faz li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;border-top:2px solid var(--salvia);padding:14px 0}
+.faz li svg{width:28px;color:var(--salvia)}
+.faz h4{font-size:18px}
+.faz p{margin-top:3px;font-size:15px;line-height:1.5}
 
 /* FAIXA QUE ROLA */
-.faixa{overflow:hidden;background:var(--salvia);padding:20px 0}
+.faixa{overflow:hidden;background:var(--areia);padding:20px 0}
 .trilho{display:flex;width:max-content;animation:corre 70s linear infinite}
 .faixa:hover .trilho{animation-play-state:paused}
 .trilho ul{display:flex;list-style:none;flex:none}
 .trilho li{font:400 20px/1.2 var(--titulo);white-space:nowrap}
-.trilho li::after{content:"✸";color:var(--marrom);font-size:14px;margin:0 24px;vertical-align:2px}
+.trilho li::after{content:"✸";color:var(--medio);font-size:14px;margin:0 24px;vertical-align:2px}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* VÍDEOS */
@@ -139,7 +137,7 @@ h1 span+span{margin-left:.62em}
 .legenda>b{display:flex;justify-content:space-between;gap:10px;font:400 18px/1.3 var(--titulo)}
 .legenda>b::after{content:"→";font-family:var(--texto)}
 .legenda small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;line-height:1.4;margin-top:8px;color:var(--medio)}
-.etiqueta{background:var(--salvia);color:var(--marrom);border-radius:99px;padding:3px 12px}
+.etiqueta{background:var(--salvia);color:var(--creme);font-weight:500;border-radius:99px;padding:3px 12px}
 .etiquetas{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .etiquetas .etiqueta{font-size:15px;line-height:1.4;padding:5px 15px}
 .numero{display:block;font:400 34px/1 var(--titulo);color:var(--salvia);margin-bottom:6px}
@@ -172,7 +170,7 @@ h1 span+span{margin-left:.62em}
 .duvidas ul{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;list-style:none}
 .duvidas h2{margin-bottom:30px}
 .duvidas p{margin-top:8px;font-size:15px}
-.bora{background:var(--salvia-clara);padding:92px 0}
+.bora{background:var(--areia);padding:92px 0}
 .bora .caixa{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .bora h2{margin-bottom:42px;line-height:1.4}
 .bora .chamada{max-width:34ch}
@@ -214,6 +212,7 @@ dialog video{height:min(88dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;backg
   .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);border-bottom:1px solid var(--salvia);flex-direction:column;align-items:flex-start;gap:2px;padding:12px 24px 20px}
   .links.aberto{display:flex}
   .links a{font-size:18px;padding:10px 0}
+  .sobre .trilha{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"foto titulo" "foto texto" "foto faz";grid-template-rows:auto auto 1fr}
   .destaques .caixa{grid-template-columns:1fr;gap:36px}
   .duvidas ul{grid-template-columns:1fr 1fr}
 }
@@ -221,7 +220,8 @@ dialog video{height:min(88dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;backg
   .capa .caixa{grid-template-columns:1fr;gap:52px;min-height:0;padding-bottom:52px}
   .capa .areia{left:0;right:0;width:auto;top:auto;bottom:0;height:min(68vw,380px)}
   .capa .foto{max-width:400px}
-  .sobre .dupla,.bora .caixa{grid-template-columns:1fr;gap:40px}
+  .bora .caixa{grid-template-columns:1fr;gap:40px}
+  .sobre .trilha{grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "texto" "faz" "foto";grid-template-rows:none;gap:28px}
   .sobre .foto{max-width:440px;aspect-ratio:1/1}
   .colunas{grid-template-columns:1fr;gap:30px}
   .grade,.grade.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -231,7 +231,6 @@ dialog video{height:min(88dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;backg
   .linha{width:calc(100% - 32px)}
   .links{padding-left:16px;padding-right:16px}
   .bloco,.bloco.sobre,.bora{padding:60px 0}
-  .faz .colunas{gap:22px}
   .menu .caixa{gap:6px}
   .marca{font-size:20px}
   .idioma button{min-width:32px;padding:0 4px}
@@ -394,20 +393,18 @@ function iniciar(){
           <svg viewBox="0 0 400 44" fill="none" stroke="#9AA88C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13C130 5 270 3 393 6C290 11 170 16 74 25C180 19 270 18 352 20C290 25 226 31 168 39C216 35 256 34 296 35"/></svg></div></div>
         <p class="nicho-linha">${esc(t(D.nichosResumo))}</p>
         <p class="frase">${esc(t(D.frase))}</p>
-        ${etiquetas()}
         <div class="botoes"><a class="botao salvia seta" href="#destaques">${F.verVideos}</a><a class="botao" href="#contato">${F.falar}</a></div>
         <p class="pe">${linkInsta} · ${esc(t(D.cidade))}</p>
       </div>
       <div class="foto">${foto(D.fotoCapa, D.nome, F.dicaCapa)}</div>
     </div></section>`;
 
-    const sobre = `<section class="bloco sobre" id="sobre"><div class="caixa">
-      <div class="dupla">
-        <div class="foto">${foto(D.fotoSobre, D.nome, F.dicaSobre)}</div>
-        <div><h2>${titulo(D.sobreTitulo)}</h2>${lista(D.sobreTexto).map(p => `<p>${esc(t(p))}</p>`).join("")}${etiquetas()}</div>
-      </div>
+    const sobre = `<section class="bloco sobre" id="sobre"><div class="caixa trilha">
+      <h2>${titulo(D.sobreTitulo)}</h2>
+      <div class="texto">${lista(D.sobreTexto).map(p => `<p>${esc(t(p))}</p>`).join("")}${etiquetas()}</div>
       <div class="faz"><h3 class="subtitulo">${titulo(D.diferenciaisTitulo)}</h3>
-        <ul class="colunas">${lista(D.diferenciais).map(d => `<li>${ICO[d.icone] || ""}<div><h4>${esc(t(d.titulo))}</h4><p>${esc(t(d.texto))}</p></div></li>`).join("")}</ul></div>
+        <ul>${lista(D.diferenciais).map(d => `<li>${ICO[d.icone] || ""}<div><h4>${esc(t(d.titulo))}</h4><p>${esc(t(d.texto))}</p></div></li>`).join("")}</ul></div>
+      <div class="foto">${foto(D.fotoSobre, D.nome, F.dicaSobre)}</div>
     </div></section>`;
 
     const temas = lista(D.faixa);
@@ -668,8 +665,8 @@ const DADOS = {
   sobreTitulo: { pt: "Penso como marca. Produzo como *criadora*.", en: "I think like a brand. I produce like a *creator*." },
   sobreTexto: [
     {
-      pt: "Trabalho há 10 anos com marketing em grandes empresas, criando planos estratégicos com foco em fortalecimento de marca e conversão. Hoje esse olhar também vira vídeo: estudo a dor do seu cliente antes de roteirizar, pra cada vídeo nascer com intenção de atingir o objetivo da sua marca, não só com estética.",
-      en: "I've worked in marketing at large companies for 10 years, creating strategic plans focused on brand building and conversion. Today that same eye goes into video: I study your customer's pain point before I write the script, so every video is made to reach your brand's goal, not just to look good."
+      pt: "Trabalho há 10 anos com marketing em grandes empresas, criando planos estratégicos com foco em fortalecimento de marca e conversão. Hoje esse olhar também vira vídeo: estudo a dor do seu cliente antes de roteirizar, pra cada vídeo nascer com intenção, não só com estética.",
+      en: "I've worked in marketing at large companies for 10 years, creating strategic plans focused on brand building and conversion. Today that same eye goes into video: I study your customer's pain point before I write the script, so every video is made with intention, not just to look good."
     },
     {
       pt: "Meu formato é visual, com foco em macro, textura, som e rituais, uso real do produto e resultado na tela. É um formato feito pra criar desejo e converter.",
@@ -684,21 +681,21 @@ const DADOS = {
     {
       icone: "lupa",
       titulo: { pt: "Estudo a dor do seu cliente", en: "I study your customer's pain point" },
-      texto: { pt: "O gancho nasce da dor real de quem compra.", en: "The hook comes from the buyer's real pain." }
+      texto: { pt: "O gancho nasce da dor real de quem compra, não do slogan da marca.", en: "The hook comes from the buyer's real pain, not from the brand's slogan." }
     },
     {
       icone: "prancheta",
       titulo: { pt: "Roteiro aprovado antes de gravar", en: "Script approved before filming" },
-      texto: { pt: "Você aprova ideia e cenas, sem surpresa.", en: "You approve the idea and scenes, no surprises." }
+      texto: { pt: "Você aprova a ideia e as cenas, sem surpresa na entrega.", en: "You approve the idea and the scenes, with no surprises at delivery." }
     },
     {
       icone: "celular",
       titulo: { pt: "Edição pronta pra orgânico e anúncio", en: "Editing ready for organic and ads" },
-      texto: { pt: "Gancho forte, som tratado e lettering legível.", en: "Strong hook, polished sound and easy-to-read lettering." }
+      texto: { pt: "Vídeo bonito que também converte, com macro, textura e som tratados.", en: "Beautiful video that also converts, with polished macro shots, texture and sound." }
     }
   ],
 
-  // SEUS TEMAS: aparecem nas etiquetas da capa e do Sobre mim e na faixa que rola
+  // SEUS TEMAS: aparecem nas etiquetas do Sobre mim e na faixa que rola
   faixa: [
     { pt: "alimentação prática", en: "easy meals" },
     { pt: "fitness", en: "fitness" },
